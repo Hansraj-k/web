@@ -376,33 +376,50 @@ Send Email
   <script src="assets/js/main.js"></script>
 	<!-- ======= Xplorer's Circle — Game Mode Popup ======= -->
 <style>
+  :root {
+    --wm-accent: #18d26e;
+    --wm-accent-hover: #35e888;
+    --wm-bg: rgba(12, 12, 12, 0.96);
+    --wm-surface: #141414;
+    --wm-border: rgba(255, 255, 255, 0.14);
+    --wm-text: #ffffff;
+    --wm-muted: #bbbbbb;
+  }
+
   #xplorer-fab {
     position: fixed;
-    right: 20px;
-    bottom: 20px;
+    right: 22px;
+    bottom: 22px;
     z-index: 9990;
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 11px 18px;
-    border-radius: 999px;
-    border: 2.5px solid #111111;
-    background: #F2B705;
-    color: #111111;
-    font-family: "Poppins", "Open Sans", sans-serif;
-    font-size: 14px;
-    font-weight: 700;
+    padding: 11px 20px;
+    border-radius: 50px;
+    border: 1px solid var(--wm-accent);
+    background: var(--wm-bg);
+    color: var(--wm-text);
+    font-family: "Poppins", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
     cursor: pointer;
-    box-shadow: 4px 4px 0 #111111;
-    transition: transform 0.16s ease, box-shadow 0.16s ease;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease;
+  }
+  #xplorer-fab i {
+    font-size: 16px;
+    color: var(--wm-accent);
+    transition: color 0.25s ease;
   }
   #xplorer-fab:hover {
-    transform: translate(-1px, -2px);
-    box-shadow: 6px 6px 0 #111111;
+    background: var(--wm-accent);
+    color: #040404;
+    transform: translateY(-2px);
   }
-  #xplorer-fab:active {
-    transform: translate(1px, 1px);
-    box-shadow: 2px 2px 0 #111111;
+  #xplorer-fab:hover i {
+    color: #040404;
   }
 
   #xplorer-modal {
@@ -412,145 +429,170 @@ Send Email
     display: none;
     align-items: center;
     justify-content: center;
-    padding: 18px;
-    background: rgba(0, 0, 0, 0.72);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.78);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
   }
   #xplorer-modal.is-open {
     display: flex;
-    animation: xplorerFadeIn 0.22s ease;
+    animation: xplorerFadeIn 0.25s ease;
   }
   @keyframes xplorerFadeIn {
     from { opacity: 0; }
     to { opacity: 1; }
   }
-  @keyframes xplorerPopIn {
-    from { opacity: 0; transform: translateY(14px) scale(0.95); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
+  @keyframes xplorerSlideUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 
   .xplorer-card {
     position: relative;
     width: 100%;
-    max-width: 420px;
-    padding: 28px 24px 24px;
-    border-radius: 22px;
-    border: 3px solid #111111;
-    background: #fff5eb;
-    color: #111111;
-    text-align: center;
-    font-family: "Poppins", "Open Sans", sans-serif;
-    box-shadow: 8px 8px 0 #F2B705;
-    animation: xplorerPopIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    max-width: 440px;
+    padding: 36px 30px 28px;
+    border-radius: 6px;
+    border: 1px solid var(--wm-border);
+    border-top: 3px solid var(--wm-accent);
+    background: var(--wm-surface);
+    color: var(--wm-text);
+    text-align: left;
+    font-family: "Open Sans", sans-serif;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    animation: xplorerSlideUp 0.28s ease;
   }
   .xplorer-close {
     position: absolute;
-    top: 12px;
-    right: 12px;
+    top: 14px;
+    right: 14px;
     width: 34px;
     height: 34px;
     border-radius: 50%;
-    border: 2px solid #111111;
-    background: #ffffff;
-    color: #111111;
-    font-size: 20px;
-    line-height: 1;
-    font-weight: 700;
+    border: 1px solid var(--wm-border);
+    background: transparent;
+    color: var(--wm-muted);
+    font-size: 14px;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 2px 2px 0 #111111;
+    transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
   }
   .xplorer-close:hover {
-    background: #F2B705;
+    border-color: var(--wm-accent);
+    color: var(--wm-text);
+    background: rgba(255, 255, 255, 0.06);
   }
-  .xplorer-icon {
-    width: 56px;
-    height: 56px;
-    margin: 0 auto 14px;
-    border-radius: 16px;
-    border: 2.5px solid #111111;
-    background: #F2B705;
-    display: flex;
+
+  .xplorer-label {
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
-    font-size: 28px;
-    box-shadow: 4px 4px 0 #111111;
+    gap: 8px;
+    font-family: "Poppins", sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #aaaaaa;
+    margin-bottom: 10px;
   }
+  .xplorer-label::after {
+    content: "";
+    width: 42px;
+    height: 1px;
+    background: var(--wm-accent);
+    display: inline-block;
+  }
+
   .xplorer-title {
-    margin: 0 0 10px;
-    font-size: 24px;
-    font-weight: 800;
-    line-height: 1.2;
-    color: #111111;
+    margin: 0 0 12px;
+    font-family: "Raleway", "Poppins", sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--wm-text);
   }
+  .xplorer-title span {
+    color: var(--wm-accent);
+  }
+
   .xplorer-text {
-    margin: 0 0 20px;
+    margin: 0 0 24px;
     font-size: 14px;
-    line-height: 1.6;
-    color: #4a453f;
+    line-height: 1.7;
+    color: var(--wm-muted);
   }
+
   .xplorer-actions {
     display: flex;
-    flex-direction: column;
-    gap: 10px;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
   }
   .xplorer-btn-play {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    width: 100%;
-    padding: 13px 20px;
-    border-radius: 999px;
-    border: 2.5px solid #111111;
-    background: #F2B705;
-    color: #111111 !important;
-    font-size: 15px;
-    font-weight: 700;
+    padding: 11px 24px;
+    border-radius: 4px;
+    background: var(--wm-accent);
+    color: #040404 !important;
+    font-family: "Poppins", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
     text-decoration: none !important;
-    box-shadow: 4px 4px 0 #111111;
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    transition: background 0.2s ease, transform 0.2s ease;
   }
   .xplorer-btn-play:hover {
-    transform: translate(-1px, -2px);
-    box-shadow: 6px 6px 0 #111111;
-    color: #111111 !important;
+    background: var(--wm-accent-hover);
+    color: #040404 !important;
+    transform: translateY(-1px);
   }
   .xplorer-btn-later {
-    border: none;
+    padding: 10px 18px;
+    border-radius: 4px;
+    border: 1px solid var(--wm-border);
     background: transparent;
-    color: #5a534c;
+    color: var(--wm-muted);
+    font-family: "Poppins", sans-serif;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 500;
     cursor: pointer;
-    padding: 6px 10px;
+    transition: border-color 0.2s ease, color 0.2s ease;
   }
   .xplorer-btn-later:hover {
-    color: #111111;
-    text-decoration: underline;
+    border-color: rgba(255, 255, 255, 0.35);
+    color: var(--wm-text);
   }
 
   @media (max-width: 480px) {
     #xplorer-fab {
-      right: 14px;
-      bottom: 14px;
-      padding: 10px 15px;
-      font-size: 13px;
+      right: 16px;
+      bottom: 16px;
+      padding: 10px 16px;
+      font-size: 12px;
     }
     .xplorer-card {
-      padding: 24px 18px 20px;
+      padding: 30px 22px 24px;
     }
     .xplorer-title {
-      font-size: 21px;
+      font-size: 22px;
+    }
+    .xplorer-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .xplorer-btn-play,
+    .xplorer-btn-later {
+      width: 100%;
     }
   }
 </style>
 
 <button type="button" id="xplorer-fab" aria-label="Try 3D Game Mode">
-  <span aria-hidden="true">🎮</span>
+  <i class="bi bi-controller" aria-hidden="true"></i>
   <span>Game Mode</span>
 </button>
 
@@ -566,12 +608,16 @@ Send Email
       class="xplorer-close"
       id="xplorer-close-btn"
       aria-label="Close popup"
-    >&times;</button>
+    >
+      <i class="bi bi-x-lg" aria-hidden="true"></i>
+    </button>
 
-    <div class="xplorer-icon" aria-hidden="true">🛺</div>
-    <h2 class="xplorer-title" id="xplorer-modal-title">Try Our New 3D Game Mode!</h2>
+    <div class="xplorer-label">New Experience</div>
+    <h2 class="xplorer-title" id="xplorer-modal-title">
+      Try Our New <span>3D Game Mode</span>
+    </h2>
     <p class="xplorer-text">
-      Explore <strong>Xplorer&apos;s Circle</strong> — walk around the street, hop into a Tuk Tuk or scooter, visit interactive stores, and claim your custom Xplorer Card!
+      Explore Xplorer&apos;s Circle in an interactive 3D world. Walk the street, drive a Tuk Tuk or scooter, visit live stores, and claim your custom Xplorer Card.
     </p>
 
     <div class="xplorer-actions">
@@ -582,8 +628,8 @@ Send Email
         target="_blank"
         rel="noopener noreferrer"
       >
-        <span>Play Now</span>
-        <span aria-hidden="true">↗</span>
+        <span>Launch Game Mode</span>
+        <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
       </a>
       <button type="button" class="xplorer-btn-later" id="xplorer-later-btn">
         Maybe Later
